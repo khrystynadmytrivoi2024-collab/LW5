@@ -1,0 +1,53 @@
+@startuml
+title UML-діаграма структури програми (Патерн "Команда")
+
+' ===== Інтерфейс =====
+interface Command {
+    + String getDesc()
+    + void execute(String args)
+}
+
+' ===== Імплементації =====
+class AddWagonCommand {
+    + getDesc(): String
+    + execute(String args): void
+}
+
+class RemoveWagonCommand {
+    + getDesc(): String
+    + execute(String args): void
+}
+
+class ShowTrainCommand {
+    + getDesc(): String
+    + execute(String args): void
+}
+
+' ===== Меню =====
+class Menu {
+    - Map<String, Command> commands
+    - Scanner scanner
+    + Menu()
+    - void help()
+    + void run()
+}
+
+' ===== Головний клас =====
+class Main {
+    + main(String[] args): void
+}
+
+' ===== Зв'язки =====
+Command <|.. AddWagonCommand
+Command <|.. RemoveWagonCommand
+Command <|.. ShowTrainCommand
+
+Menu --> Command : використовує
+Main --> Menu : запускає
+
+note bottom of Menu
+help() та exit реалізовані без інтерфейсу.
+Команди зберігаються у Map<String, Command>.
+end note
+
+@enduml
